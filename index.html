@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Aref | Digital Marketing Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #171717;
+            --text-main: #f5f5f5;
+            --text-muted: #a3a3a3;
+            --accent: #d4af37;
+            --accent-hover: #b5952f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 8rem 5% 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        #about {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            min-height: 100vh;
+            padding-top: 10rem;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid #222;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .about-text h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--accent);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p, .timeline-item ul {
+            color: var(--text-muted);
+        }
+
+        .timeline-item ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+            border: 1px solid #222;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .project-category {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card .explore-btn {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.85); 
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            margin: 5% auto; 
+            padding: 3rem;
+            border: 1px solid #333;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+        }
+
+        .close-btn {
+            color: var(--text-muted);
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+        }
+
+        .modal-body {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .modal-body h4 {
+            color: var(--accent);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .modal-body p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body .btn {
+            margin-top: 0.5rem;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #333;
+            margin: 2rem 0;
+        }
+
+        #contact {
+            text-align: center;
+            padding-bottom: 8rem;
+        }
+
+        .contact-box {
+            background: var(--bg-card);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            border: 1px solid #222;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-details a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #050505;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            #about {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 6rem;
+            }
+            .about-image::after {
+                display: none;
+            }
+            .about-text h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none; 
+            }
+            .modal-content {
+                margin: 15% auto;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Muhammed<span>Aref</span></a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <div class="about-image">
+            <img src="Aref.jpg" alt="Muhammed Aref">
+        </div>
+        <div class="about-text">
+            <h1>Hi, I'm Muhammed Aref</h1>
+            <h2>Senior Digital Marketing Specialist | Brand Strategist</h2>
+            <p>I am a Senior Digital Marketing Specialist with over 4 years of experience driving digital growth and crafting compelling brand narratives across Egypt, Saudi Arabia, and the UAE.</p>
+            <p>My journey in the marketing industry has seen me evolve through multiple hands-on roles—from executing tailored social media strategies to leading cross-functional teams of 20+ professionals and managing a dynamic portfolio of over 40 brands.</p>
+            <p>I specialize in data-driven content strategies, media buying analysis, and leveraging AI tools to scale marketing efforts and optimize performance. My core focus is bridging the gap between creative storytelling and measurable business results.</p>
+            
+            <a href="Muhammed Aref CV.pdf" target="_blank" class="btn btn-primary">Resume</a>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">My <span>Experience</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Senior Digital Marketing Specialist</h3>
+                <h4>Rekaz Developments | Sep 2025 - Present</h4>
+                <ul>
+                    <li>Spearheaded the digital marketing strategy for major real estate projects, including Lazuli and Opal Business Complex.</li>
+                    <li>Shifted the marketing narrative for Lazuli beyond traditional unit sales to highlight investment ROI, premium lifestyle, and an international community.</li>
+                    <li>Directed the launch of the company’s first TVC, focusing on brand building and corporate philosophy.</li>
+                    <li>Boosted page engagement by 50% within 3 months and successfully maintained a consistent lead flow for Red Sea and New Capital projects.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Senior Digital Marketing Specialist</h3>
+                <h4>AlMuhaidib First Mission (Koolen & Shaha) | Dec 2024 - Present</h4>
+                <ul>
+                    <li>Led the digital presence and marketing operations for two major Saudi brands, successfully generating 2 Million SAR in annual profits across both brands.</li>
+                    <li>Positioned Koolen as an emotionally resonant home appliance brand for Saudi families, while connecting Shaha to sports and authentic Saudi heritage.</li>
+                    <li>Developed highly localized, seasonal campaign strategies capitalizing on Saudi national events.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Marketing Team Leader & Account Manager</h3>
+                <h4>Ad2Group Digital Marketing Agency | Apr 2022 - Sep 2025</h4>
+                <ul>
+                    <li>Progressed through the agency to lead a cross-functional technical and creative team of 20+ members.</li>
+                    <li>Oversaw strategy execution, task distribution, and quality control for a portfolio of 40+ brands across Medical, Tech, F&B, Furniture, and E-commerce industries.</li>
+                    <li>Improved operational efficiency and increased engagement rates by up to 60% through structured workflows.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Selected <span>Projects</span></h2>
+        <div class="projects-grid">
+
+            <div class="project-card" onclick="openModal('rekaz')">
+                <span class="project-category">Real Estate</span>
+                <h3>Rekaz & Lazuli</h3>
+                <p>Strategic positioning focusing on investment ROI, lifestyle, and an international community, driving successful lead generation.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+            <div class="project-card" onclick="openModal('koolenshaha')">
+                <span class="project-category">GCC Market</span>
+                <h3>Koolen & Shaha</h3>
+                <p>Emotionally driven campaigns capitalizing on Saudi national events, resulting in massive annual profits for both brands.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+            <div class="project-card" onclick="openModal('ethneen')">
+                <span class="project-category">Health Tech</span>
+                <h3>Ethneen App (World Cup)</h3>
+                <p>Innovative awareness campaign mapping opposing teams' cuisines with carb counts to educate diabetic patients.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+            <div class="project-card" onclick="openModal('hr')">
+                <span class="project-category">B2B & Training</span>
+                <h3>HR Academy Rebranding</h3>
+                <p>Complete identity overhaul and content restructuring for HRCP and TMCP certifications.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+            <div class="project-card" onclick="openModal('tiesto')">
+                <span class="project-category">Events & Nightlife</span>
+                <h3>Tiesto UAE</h3>
+                <p>Built a premium brand image that highlighted professionalism, driving significant ticket sales.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+            <div class="project-card" onclick="openModal('moath')">
+                <span class="project-category">Legal & Corporate</span>
+                <h3>Moath Law Firm</h3>
+                <p>Comprehensive digital growth and educational content strategy building trust for legal services.</p>
+                <span class="explore-btn">Read Brief &rarr;</span>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" class="modal-title">Project Title</h3>
+            <div id="modalBody" class="modal-body">
+                <!-- Content gets injected here -->
+            </div>
+        </div>
+    </div>
+
+    <section id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <div class="contact-box">
+            <h3>Let's work together</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">Ready to elevate your brand's digital presence? Feel free to reach out.</p>
+            <div class="contact-details">
+                <div>
+                    <span style="color: var(--accent); font-size: 0.9rem; display: block; text-transform: uppercase; letter-spacing: 1px;">Email</span>
+                    <a href="mailto:muhammed.aref512@gmail.com">muhammed.aref512@gmail.com</a>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <span style="color: var(--accent); font-size: 0.9rem; display: block; text-transform: uppercase; letter-spacing: 1px;">Phone</span>
+                    <a href="tel:+201124084281">01124084281</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muhammed Aref. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const projectsData = {
+            rekaz: {
+                title: "Rekaz & Lazuli Campaigns",
+                html: `
+                    <p><strong>The Strategy:</strong> Shifted the marketing narrative for Lazuli beyond traditional unit sales. Focused heavily on three core pillars: investment ROI, premium lifestyle, and building an international community.</p>
+                    <p><strong>The Execution:</strong> Directed the launch of the company’s first TVC focusing on brand building and corporate philosophy, boosting page engagement by 50% within 3 months.</p>
+                    <a href="https://drive.google.com/drive/folders/1ASN75Le3qm64YcFUa0b-N2MmDMsK1xAk?usp=sharing" target="_blank" class="btn btn-primary">Browse Project on Drive</a>
+                `
+            },
+            koolenshaha: {
+                title: "AlMuhaidib First Mission",
+                html: `
+                    <h4>Koolen - Home Appliances</h4>
+                    <p><strong>The Brief:</strong> Positioned Koolen as an emotionally resonant home appliance brand for Saudi families. Developed highly localized, seasonal campaign strategies capitalizing on Saudi national events to drive huge sales.</p>
+                    <a href="https://drive.google.com/drive/folders/1JmckQ4JZpIuJcMKSkM-UuH5bYsWC8OvI?usp=sharing" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 1rem;">Koolen Folder</a>
+                    
+                    <div class="divider"></div>
+
+                    <h4>Shaha - Premium Flasks</h4>
+                    <p><strong>The Brief:</strong> Connected Shaha to two main directions: sports and authentic Saudi heritage. Designed tailored content that deeply resonated with the Saudi culture, generating 2 Million SAR in annual profits across both brands combined.</p>
+                    <a href="https://drive.google.com/drive/folders/1menWLO8N6fV704Qj-BqvnpIAD9RZhFuO?usp=drive_link" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 1rem;">Shaha Folder</a>
+                `
+            },
+            ethneen: {
+                title: "Ethneen App - World Cup 2026",
+                html: `
+                    <p><strong>The Strategy:</strong> Launched an innovative World Cup 2026 awareness campaign targeting diabetic patients. The goal was to break the common dietary fears associated with diabetes.</p>
+                    <p><strong>The Execution:</strong> Created highly engaging content that matched opposing teams' national cuisines with exact carb counts, proving that patients can enjoy a variety of foods safely.</p>
+                    <a href="https://drive.google.com/drive/folders/16vSYtWAkiNO6SC_G7ZuxDmLEGrEOHknF?usp=sharing" target="_blank" class="btn btn-primary">Browse Project on Drive</a>
+                `
+            },
+            hr: {
+                title: "HR Academy (Saba) Rebranding",
+                html: `
+                    <p><strong>The Strategy:</strong> Led a complete rebranding and strategic content restructuring for their flagship HRCP and TMCP certifications.</p>
+                    <p><strong>The Execution:</strong> Blended professional expertise with interactive, engaging activities to make the learning process appealing, significantly boosting brand awareness and student enrollments.</p>
+                    <a href="https://drive.google.com/drive/folders/1Q0CE8UuYxbhhmmGYw8ooefRQaGjtlo4R?usp=sharing" target="_blank" class="btn btn-primary">Browse Project on Drive</a>
+                `
+            },
+            tiesto: {
+                title: "Tiesto UAE Events",
+                html: `
+                    <p><strong>The Strategy:</strong> Built a highly professional brand image for the event and nightlife venue in the UAE.</p>
+                    <p><strong>The Execution:</strong> Focused on showcasing the upscale atmosphere and premium experience, which directly translated into significant ticket sales and massive brand awareness.</p>
+                    <a href="https://drive.google.com/drive/folders/1L7ri0U_HKBpSJtvNxT_KijhWbEvKLX4z?usp=sharing" target="_blank" class="btn btn-primary">Browse Project on Drive</a>
+                `
+            },
+            moath: {
+                title: "Moath Law Firm",
+                html: `
+                    <p><strong>The Strategy:</strong> Created a comprehensive digital growth and educational content strategy designed to build authority and trust for legal services in the corporate sector.</p>
+                    <p><strong>The Execution:</strong> Focused on translating complex legal concepts into digestible, engaging content that positioned the firm as industry leaders.</p>
+                    <a href="https://drive.google.com/drive/folders/1F1HhUJDyTgIEimQHNG4xMAt8Po_wNyp0?usp=sharing" target="_blank" class="btn btn-primary">Browse Project on Drive</a>
+                `
+            }
+        };
+
+        const modal = document.getElementById("projectModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+
+        function openModal(projectId) {
+            modalTitle.textContent = projectsData[projectId].title;
+            modalBody.innerHTML = projectsData[projectId].html;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
